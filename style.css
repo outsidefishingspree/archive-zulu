@@ -1,0 +1,118 @@
+body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+}
+
+/* ================= CLOSED FOLDER ================= */
+
+#closedView {
+    width: 100vw;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: black;
+}
+
+/* CLOSED FOLDER IMAGE */
+#folderClosed {
+    width: min(100vw, 700px);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        opacity 0.3s ease;
+
+    filter: drop-shadow(0px 20px 25px rgba(0,0,0,0.7));
+}
+
+/* HOVER ZOOM */
+#folderClosed:hover {
+    transform: scale(1.03);
+}
+
+/* ================= OPEN VIEW ================= */
+
+#openView {
+    width: 100vw;
+    height: 100vh;
+
+    position: relative;
+
+    display: none;
+
+    background: #090909;
+}
+
+/* ================= OPEN FOLDER ================= */
+
+#folderOpen {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: min(86vw, 1280px);
+
+    pointer-events: none;
+
+    filter: drop-shadow(0px 20px 25px rgba(0,0,0,0.7));
+}
+
+/* ================= PAPER STACK ================= */
+
+#paperStack {
+    position: absolute;
+
+    top: 8%;
+    left: 25%;
+
+    transform: translate(-50%, -50%);
+}
+
+/* ================= PAPERS ================= */
+
+.paper {
+    position: absolute;
+
+    width: min(42vw, 620px);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        z-index 0.25s ease;
+
+    filter: drop-shadow(0px 10px 15px rgba(0,0,0,0.6));
+}
+
+/* ================= DEFAULT STACK ================= */
+
+.paper:nth-child(1) {
+    transform:
+        translateX(-20px)
+        rotate(-3deg);
+
+    z-index: 3;
+}
+
+.paper:nth-child(2) {
+    transform:
+        rotate(2deg);
+
+    z-index: 2;
+}
+
+.paper:nth-child(3) {
+    transform:
+        translateX(20px)
+        rotate(-1deg);
+
+    z-index: 1;
+}
